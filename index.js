@@ -91,18 +91,8 @@ export default async function pMap(
 						return;
 					}
 
-					const pureResult = [];
-
-					// Support multiple `pMapSkip`'s.
-					for (const [index, value] of result.entries()) {
-						if (skippedIndexesMap.get(index) === pMapSkip) {
-							continue;
-						}
-
-						pureResult.push(value);
-					}
-
-					resolve(pureResult);
+					// Preserve skipped indexes instead of compacting them out.
+					resolve(result);
 				}
 
 				return;
