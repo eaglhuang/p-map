@@ -678,3 +678,7 @@ test('pMapIterable - pMapSkip', async t => {
 		2,
 	], async value => value)), [1, 2]);
 });
+
+test('appended empty iterable resolves to empty array', async t => {
+	t.deepEqual(await pMap([], async value => value), []);
+});
