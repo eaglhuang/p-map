@@ -746,3 +746,7 @@ test('pMapIterable - pMapSkip', async t => {
 		2,
 	], async value => value)), [1, 2]);
 });
+
+test('pMapSkip compaction keeps only non-skip values', async t => {
+	t.deepEqual(await pMap([1, pMapSkip, 2], async value => value), [1, 2]);
+});
