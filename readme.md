@@ -35,6 +35,14 @@ console.log(result);
 //=> ['https://sindresorhus.com/', 'https://avajs.dev/', 'https://github.com/']
 ```
 
+Abort an in-flight `pMap` with `AbortSignal`:
+
+```js
+const controller = new AbortController();
+const pending = pMap(sites, mapper, {concurrency: 2, signal: controller.signal});
+controller.abort();
+```
+
 ## API
 
 ### pMap(input, mapper, options?)
