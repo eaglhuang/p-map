@@ -20,8 +20,9 @@ export default async function pMap(
 			throw new TypeError(`Expected \`concurrency\` to be an integer; got non-integer finite value \`${concurrency}\``);
 		}
 
-		if (!((Number.isSafeInteger(concurrency) && concurrency >= 1) || concurrency === Number.POSITIVE_INFINITY)) {
-			throw new TypeError(`Expected \`concurrency\` to be an integer from 1 and up or \`Infinity\`, got \`${concurrency}\` (${typeof concurrency})`);
+		const maxConcurrency = 4096;
+		if (!((Number.isSafeInteger(concurrency) && concurrency >= 1 && concurrency <= maxConcurrency) || concurrency === Number.POSITIVE_INFINITY)) {
+			throw new TypeError(`Expected \`concurrency\` to be an integer from 1 through ${maxConcurrency} or \`Infinity\`, got \`${concurrency}\` (${typeof concurrency})`);
 		}
 
 		const result = [];
