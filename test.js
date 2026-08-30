@@ -678,3 +678,17 @@ test('pMapIterable - pMapSkip', async t => {
 		2,
 	], async value => value)), [1, 2]);
 });
+
+test('mapper never exceeds requested concurrency ceiling', async t => {
+	const concurrency = 3;
+	let running = 0;
+	let peak = 0;
+	await pMap(Array.from({length: 30}).fill(0), async () => {
+		running++;
+		peak = Math.max(peak, running);
+		t.true(running <= concurrency);
+		await delay(20);
+		running--;
+	}, {concurrency});
+	t.true(peak <= concurrency);
+});
